@@ -1,0 +1,275 @@
+@startuml
+
+' Enumerations
+enum kInitialUserID
+
+' Main global constants (from main.cpp)
+class main << (M,orchid) >> {
+    +userSignup() : bool
+    +assignUserID() : int
+    +userLogin() : bool
+    +userInfoVerify(username: string) : bool
+    +userInfoVerify(username: string, password: string) : bool
+    +userInfoDetails(username: string, password: string) : string
+    -auctionDataFile : string
+    -auctionApplicationFile : string
+    -galleryDataFile : string
+    -userDataFile : string
+    -artworkDataFile : string
+    -artistApplicationsFile : string
+    -bookingsDataFile : string
+    -bidsDataFile : string
+    -auctionWinners : string
+}
+
+' =======================
+' User and Derived Classes
+' =======================
+class User {
+    #userID : int
+    #fullName : string
+    #username : string
+    #password : string
+    #email : string
+    #role : string
+    #createdAt : string
+    #modifiedAt : string
+    +User(int, string, string, string, string, string, string, string)
+    +showMenu() : void
+    +displayUserInfo() : void
+    +getUserID() : int
+    +getFullName() : string
+    +getUsername() : string
+    +getPassword() : string
+    +getEmail() : string
+    +getRole() : string
+    +getCreatedAt() : string
+    +getModifiedAt() : string
+    +setFullName(string) : void
+    +setUsername(string) : void
+    +setPassword(string) : void
+    +setEmail(string) : void
+    +setRole(string) : void
+    +setCreatedAt(string) : void
+    +setModifiedAt(string) : void
+    +~User()
+}
+
+class Visitor {
+    +Visitor(int, string, string, string, string, string, string, string)
+    +showMenu() : void
+    +displayUserInfo() : void
+    +~Visitor()
+}
+
+class Artist {
+    +Artist(int, string, string, string, string, string, string, string)
+    +showMenu() : void
+    +viewMyArtworks() : bool
+    +browseArtworks() : void
+    +uploadArtwork() : bool
+    +requestAuction() : void
+    +auctionStatus() : void
+    +displayUserInfo() : void
+    +~Artist()
+}
+
+class Admin {
+    +Admin(int, string, string, string, string, string, string, string)
+    +showMenu() : void
+    +manageGallery() : void
+    +listUsers() : vector<string>
+    +displayUserInfo(parseFromLine: string) : void
+    +editUserData(usersData: vector<string>&, userIndex: int) : void
+    +deleteUserData(usersData: vector<string>&, userIndex: int) : void
+    +manageUsers() : void
+    +manageBookings() : void
+    +manageAuctions() : void
+    +viewAuctionRequests() : void
+    +viewArtistApplications() : void
+    -galleryData : Gallery
+    +~Admin()
+}
+
+User <|-- Visitor
+User <|-- Artist
+User <|-- Admin
+
+' =======================
+' Gallery and Booking
+' =======================
+class Gallery {
+    -galleryID : int
+    -name : string
+    -contactMail : string
+    -location : string
+    -openingHours : string
+    -description : string
+    +Gallery()
+    +~Gallery()
+    +displayGalleryInfo() : void
+    +updateGallery() : void
+    +getGalleryID() : int
+    +getName() : string
+    +getContactMail() : string
+    +getLocation() : string
+    +getOpeningHours() : string
+    +getDescription() : string
+    +setGalleryID(int) : void
+    +setName(string) : void
+    +setContactMail(string) : void
+    +setLocation(string) : void
+    +setOpeningHours(string) : void
+    +setDescription(string) : void
+}
+
+class BookingSystem {
+    +BookingSystem()
+    +~BookingSystem()
+    +createBooking(userID: int) : void
+    +bookinglistMenu(userID: int) : void
+    +listBooking(userID: int) : void
+}
+
+Gallery <|-- BookingSystem
+
+' =======================
+' Artwork and Auction
+' =======================
+class Artwork {
+    -artworkID : int
+    -artistUserID : int
+    -title : string
+    -description : string
+    -creationDate : string
+    -price : double
+    -imageURL : string
+    -isAvailable : bool
+    +Artwork()
+    +~Artwork()
+    +getArtworkID() : int
+    +getArtistUserID() : int
+    +getTitle() : string
+    +getDescription() : string
+    +getCreationDate() : string
+    +getPrice() : double
+    +getImageURL() : string
+    +getIsAvailable() : bool
+    +setArtworkID(int) : void
+    +setArtistUserID(int) : void
+    +setTitle(string) : void
+    +setDescription(string) : void
+    +setCreationDate(string) : void
+    +setPrice(double) : void
+    +setImageURL(string) : void
+    +setIsAvailable(bool) : void
+    +getArtistName() : string
+    +displayArtworkInfo() : void
+    +retrieveData(line: string) : Artwork
+    +viewArtworks(userID: int) : vector<Artwork>
+    +viewArtworks() : vector<Artwork>
+    +assignArtworkID() : int
+    +uploadArtwork(userID: int) : bool
+}
+
+class AuctionSystem {
+    -auctionID : int
+    -artworkID : int
+    -artistID : int
+    -startTime : string
+    -endTime : string
+    -startingBid : double
+    -status : string
+    +AuctionSystem()
+    +~AuctionSystem()
+    +displayAuctionInfo() : void
+    +setAuctionID(int) : void
+    +setArtworkID(int) : void
+    +setArtistID(int) : void
+    +setStartTime(string) : void
+    +setEndTime(string) : void
+    +setStartingBid(double) : void
+    +setStatus(string) : void
+    +getAuctionID() : int
+    +getArtworkID() : int
+    +getArtistID() : int
+    +getStartTime() : string
+    +getEndTime() : string
+    +getStartingBid() : double
+    +getStatus() : string
+}
+
+class Bid {
+    -bidID : int
+    -auctionID : int
+    -userID : int
+    -bidAmount : double
+    -bidTime : string
+    +Bid()
+    +Bid(int, int, int, double, string)
+    +~Bid()
+    +getBidID() : int
+    +getAuctionID() : int
+    +getUserID() : int
+    +getBidAmount() : double
+    +getBidTime() : string
+    +setBidID(int) : void
+    +setAuctionID(int) : void
+    +setUserID(int) : void
+    +setBidAmount(double) : void
+    +setBidTime(string) : void
+}
+
+class AuctionApplicationRequest {
+    -requestID : int
+    -artworkID : int
+    -requestUserID : int
+    -applicationDate : string
+    -status : string
+    -auctionDescription : string
+    +AuctionApplicationRequest()
+    +~AuctionApplicationRequest()
+    +setRequestID(int) : void
+    +setArtworkID(int) : void
+    +setRequestUserID(int) : void
+    +setApplicationDate(string) : void
+    +setStatus(string) : void
+    +setAuctionDescription(string) : void
+    +getRequestID() : int
+    +getArtworkID() : int
+    +getRequestUserID() : int
+    +getApplicationDate() : string
+    +getStatus() : string
+    +getAuctionDescription() : string
+}
+
+class ArtistApplicationRequest {
+    -requestID : int
+    -requestUserID : int
+    -applicationDate : string
+    -status : bool
+    -reason : string
+    +ArtistApplicationRequest()
+    +~ArtistApplicationRequest()
+    +setRequestID(int) : void
+    +setRequestUserID(int) : void
+    +setApplicationDate(string) : void
+    +setStatus(bool) : void
+    +setReason(string) : void
+    +getRequestID() : int
+    +getRequestUserID() : int
+    +getApplicationDate() : string
+    +getStatus() : bool
+    +getReason() : string
+}
+
+' =======================
+' Utilities
+' =======================
+class utils {
+    +clearScreen() : void
+    +BORDER_WIDTH : int
+    +HORIZONTAL_BORDER : string
+}
+
+@enduml
